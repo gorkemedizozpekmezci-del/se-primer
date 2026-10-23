@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SE Primer - Sahne 2: Kriz Simülasyonu</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "primary-container": "#f77f00",
+            "surface-container": "#171e37",
+            "on-secondary-container": "#392600",
+            "on-secondary-fixed-variant": "#5e4100",
+            "tertiary": "#58d6f1",
+            "surface-tint": "#ffb784",
+            "on-tertiary-container": "#003d47",
+            "secondary-fixed-dim": "#f9bc47",
+            "on-secondary-fixed": "#271900",
+            "outline-variant": "#574335",
+            "on-secondary": "#422c00",
+            "on-primary-fixed": "#301400",
+            "surface-container-highest": "#2c344d",
+            "tertiary-fixed": "#a7edff",
+            "on-surface": "#dbe1ff",
+            "on-tertiary": "#00363f",
+            "on-tertiary-fixed": "#001f25",
+            "secondary-container": "#bc870c",
+            "on-tertiary-fixed-variant": "#004e5b",
+            "primary-fixed": "#ffdcc6",
+            "outline": "#a68c7b",
+            "surface-container-lowest": "#050d25",
+            "inverse-surface": "#dbe1ff",
+            "on-background": "#dbe1ff",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#58d6f1",
+            "surface-bright": "#313852",
+            "on-surface-variant": "#dec1af",
+            "tertiary-container": "#19afc8",
+            "inverse-primary": "#954a00",
+            "surface": "#0a122a",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#2c344d",
+            "primary": "#ffb784",
+            "on-error": "#690005",
+            "on-primary-container": "#592a00",
+            "secondary-fixed": "#ffdea9",
+            "secondary": "#f9bc47",
+            "surface-container-low": "#131a33",
+            "inverse-on-surface": "#282f49",
+            "surface-container-high": "#212942",
+            "primary-fixed-dim": "#ffb784",
+            "background": "#0a122a",
+            "on-primary-fixed-variant": "#713700",
+            "surface-dim": "#0a122a",
+            "on-primary": "#502500"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.25rem",
+            "margin-lg": "2rem",
+            "gutter": "1rem",
+            "gutter-sm": "0.75rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Merriweather"],
+            "headline-md": ["Merriweather"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Merriweather"],
+            "headline-sm": ["Merriweather"],
+            "headline-lg": ["Merriweather"],
+            "code-snippet": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg": ["34px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "code-snippet": ["13px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .lantern-glow {
+      box-shadow: 0 4px 24px -4px rgba(247, 127, 0, 0.22);
+    }
+    .ghost-border {
+      border: 1px solid rgba(252, 191, 73, 0.16);
+    }
+    .cyan-ghost-border {
+      border: 1px solid rgba(72, 202, 228, 0.2);
+    }
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.02); }
+    }
+    .animate-urgent {
+      animation: pulse-subtle 1.8s infinite ease-in-out;
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .terminal-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 14px;
+      background-color: #f77f00;
+      vertical-align: middle;
+      animation: blink 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-on-primary font-body-md flex flex-col items-center">
+<!-- TOP APP BAR (Shared Component Anchor) -->
+<header class="w-full bg-surface shadow-sm sticky top-0 z-40">
+<div class="flex justify-between items-center w-full px-margin max-w-2xl mx-auto h-14">
+<div class="flex items-center gap-2">
+<button aria-label="Menü Kitaplığı" class="text-primary hover:text-secondary hover:bg-surface-container-high transition-colors duration-150 p-1.5 rounded-lg active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">menu_book</span>
+</button>
+<span class="text-headline-sm font-headline-sm text-primary tracking-wide font-bold">SE Primer</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="İpuçları ve Fikirler" class="text-primary hover:text-secondary hover:bg-surface-container-high transition-colors duration-150 p-1.5 rounded-lg active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">lightbulb</span>
+</button>
+</div>
+</div>
+</header>
+<!-- MAIN SCENARIO CANVAS -->
+<main class="w-full max-w-2xl px-margin pt-4 pb-28 flex flex-col gap-space-lg">
+<!-- KRİZ DURUMU ÜST BAR / İLERLEME VE GERİ SAYIM -->
+<section class="flex items-center justify-between bg-surface-container-low rounded-xl px-4 py-3 ghost-border">
+<!-- İlerleme / Aşama Göstergesi -->
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase">KRİZ DÖNGÜSÜ</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Karar 1/3 · Mimari</span>
+</div>
+</div>
+<!-- 60 sn Canlı Geri Sayım Rozeti -->
+<div class="flex items-center gap-1.5 bg-primary-container/15 border border-primary-container/40 px-3 py-1.5 rounded-lg text-primary-container lantern-glow animate-urgent">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-sm text-label-sm font-bold tracking-tight text-secondary" id="countdown">60 sn</span>
+</div>
+</section>
+<!-- HİKÂYE METNİ KARTI (Editoryal El Yazması / Dark Academia) -->
+<article class="bg-surface-container rounded-xl p-space-lg ghost-border relative overflow-hidden">
+<!-- Amber ambient lantern corner accent -->
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-container/10 border border-primary-container/20">
+<span class="material-symbols-outlined text-[14px] text-primary">warning</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">INCIDENT #4092</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">08:00 TSİ · Canlı Ortam</span>
+</div>
+<!-- Hikaye Ana Metni -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-3 leading-snug">
+        Randevu sistemi çöktü. Nöbetçi sensin.
+      </h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant italic mb-4 leading-relaxed">
+        "Dün gece yeni sürüm çıktı, 300 hasta bekliyor."
+      </p>
+<div class="border-t border-outline-variant/30 pt-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">local_hospital</span>
+          Merkezi Sağlık Gateway
+        </span>
+<span class="font-label-sm text-label-sm text-error bg-error-container/20 px-2 py-0.5 rounded border border-error-container/30">
+          SLA İhlali Riski: Yüksek
+        </span>
+</div>
+</article>
+<!-- KARAR SEÇENEKLERİ (İki Büyük Belirgin Dokunulabilir Kart) -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between px-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-wider uppercase">Önerilen Aksiyon</span>
+<span class="font-label-sm text-label-sm text-secondary">Dokunarak Seç</span>
+</div>
+<!-- Seçenek A (Vurgulu / Seçili Hissiyatlı Kart) -->
+<div class="cursor-pointer group relative bg-surface-container-high rounded-xl p-space-md transition-all duration-150 border-2 border-secondary lantern-glow active:scale-[0.99] flex flex-col gap-2" id="option-a" onclick="selectOption('a')" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-secondary/20 text-secondary border border-secondary/40 flex items-center justify-center font-label-sm font-bold text-base">
+              A
+            </span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors">
+                Eski sürüme geri dön
+              </h2>
+<span class="font-label-sm text-label-sm text-tertiary">ROLLBACK v2.4.1 ➔ v2.4.0</span>
+</div>
+</div>
+<!-- Seçili Check Göstergesi -->
+<div class="w-6 h-6 rounded-md bg-secondary text-surface flex items-center justify-center" id="check-a">
+<span class="material-symbols-outlined text-[18px] font-bold">check</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-11">
+          Yeni binary'leri kaldırıp önceki kararlı release'e anında dönün. Hızlı servis restorasyonu vaat eder fakat veri tutarsızlığı riski barındırabilir.
+        </p>
+<div class="pl-11 pt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2 py-0.5 rounded border border-secondary/30">
+            Tahmini süre: ~3 dk
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+            Risk: Düşük / Şema Bağımlı
+          </span>
+</div>
+</div>
+<!-- Seçenek B (İkinci Alternatif Kart) -->
+<div class="cursor-pointer group relative bg-surface-container rounded-xl p-space-md transition-all duration-150 ghost-border hover:border-outline active:scale-[0.99] flex flex-col gap-2" id="option-b" onclick="selectOption('b')" role="button" tabindex="0">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container-highest text-on-surface-variant border border-outline-variant/30 flex items-center justify-center font-label-sm font-bold text-base group-hover:text-primary">
+              B
+            </span>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">
+                Canlıda yama yap
+              </h2>
+<span class="font-label-sm text-label-sm text-primary">HOTFIX IN PRODUCTION</span>
+</div>
+</div>
+<!-- Boş Checkbox -->
+<div class="w-6 h-6 rounded-md bg-surface-container-high border border-outline-variant/50 flex items-center justify-center text-transparent" id="check-b">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant pl-11">
+          Hata kaynağını anlık konfigürasyon güncellemesi veya mikro-kod yamasıyla canlı pod üzerinde düzeltmeye çalışın.
+        </p>
+<div class="pl-11 pt-1 flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-error bg-surface-container-high px-2 py-0.5 rounded border border-error-container/30">
+            Tahmini süre: Belirsiz
+          </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">
+            Risk: Çok Yüksek
+          </span>
+</div>
+</div>
+</section>
+<!-- TEKNİK DURUM VE ANALİZ PANELLERİ (Akordeon / Derinlik Panelleri) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">analytics</span>
+<span class="font-label-sm text-label-sm text-tertiary tracking-wider uppercase font-semibold">Teşhis &amp; Telemetri</span>
+</div>
+<!-- Panel 1: "Ne oldu?" -->
+<details class="group bg-surface-container-low rounded-xl border border-tertiary/20 overflow-hidden" open="">
+<summary class="flex items-center justify-between p-3.5 cursor-pointer bg-surface-container hover:bg-surface-container-high transition-colors select-none">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Ne oldu? (Teknik Durum Özeti)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="p-4 bg-surface-container-lowest font-code-snippet text-code-snippet flex flex-col gap-2.5 border-t border-tertiary/10">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[16px]">error</span>
+<span class="font-bold">HTTP 504 Gateway Timeout</span>
+</div>
+<p class="text-on-surface-variant font-body-sm leading-relaxed">
+            Gelen istekler randevu servisinde birikiyor. Servis podları veritabanı bağlantı havuzunu (connection pool: 100/100) tamamen tüketti. Yeni gelen talepler drop ediliyor.
+          </p>
+<div class="bg-surface-dim p-2.5 rounded border border-outline-variant/30 text-tertiary font-label-sm">
+<span class="text-on-surface-variant">// stdout snippet</span><br/>
+<span class="text-error">[CRIT]</span> HikariPool-1 - Connection is not available, request timed out after 30005ms.<br/>
+<span class="text-secondary">[WARN]</span> Queue length: 300 requests awaiting idle thread.
+          </div>
+</div>
+</details>
+<!-- Panel 2: "Neden oldu?" -->
+<details class="group bg-surface-container-low rounded-xl border border-secondary/20 overflow-hidden" open="">
+<summary class="flex items-center justify-between p-3.5 cursor-pointer bg-surface-container hover:bg-surface-container-high transition-colors select-none">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Neden oldu? (Kök Neden Analizi)</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform duration-200">expand_more</span>
+</summary>
+<div class="p-4 bg-surface-container-lowest font-body-md text-body-md flex flex-col gap-2 border-t border-secondary/10">
+<p class="text-on-surface leading-relaxed">
+            Gece yapılan <code class="font-code-snippet text-secondary bg-surface-container px-1 py-0.5 rounded">v2.4.1</code> dağıtımında uygulanan veritabanı şema migrasyonu geriye dönük uyumsuzluk (breaking migration) oluşturdu.
+          </p>
+<div class="bg-surface-dim p-2.5 rounded border border-outline-variant/30 text-xs font-code-snippet text-on-surface-variant">
+<span class="text-secondary">ALTER TABLE</span> appointments <span class="text-error">DROP COLUMN</span> legacy_status_code;<br/>
+<span class="text-on-surface-variant">-- Uygulama kodundaki legacy sorgular kilitlemeye (deadlock) yol açıyor.</span>
+</div>
+</div>
+</details>
+</section>
+<!-- AI TUTOR REHBERLİK & ETKİLEŞİM KARTI -->
+<section class="bg-surface-container-high rounded-xl p-space-lg ghost-border lantern-glow flex flex-col gap-space-md">
+<!-- AI Tutor Avatar & Soru Balonu -->
+<div class="flex items-start gap-3">
+<!-- AI Avatar -->
+<div class="w-10 h-10 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<!-- Sohbet Balonu -->
+<div class="bg-surface-container-low p-3.5 rounded-2xl rounded-tl-sm border border-outline-variant/30 flex-1">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">AI Danışman · Prof. Turing</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rehberlik</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            "Geri dönmeden önce veritabanı şemasının değişip değişmediğini nasıl anlarsın?"
+          </p>
+</div>
+</div>
+<!-- Kullanıcı Cevap Input & İpucu Butonu -->
+<div class="flex flex-col gap-2.5 pt-1">
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/50 focus:border-secondary focus:ring-1 focus:ring-secondary text-on-surface placeholder-on-surface-variant/50 rounded-lg px-3.5 py-3 font-code-snippet text-code-snippet pr-24 transition-colors" id="tutor-input" placeholder="Düşünceni yaz…" type="text"/>
+<button class="absolute right-1.5 bg-primary-container hover:bg-secondary text-surface px-3 py-1.5 rounded-md font-label-md text-label-md font-semibold transition-all duration-150 active:scale-95 flex items-center gap-1" onclick="submitAnswer()" type="button">
+<span>Gönder</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+<!-- İpucu İste Butonu & Durum -->
+<div class="flex items-center justify-between">
+<button class="inline-flex items-center gap-1.5 text-secondary hover:text-primary hover:bg-surface-container px-3 py-1.5 rounded-lg border border-secondary/40 transition-colors font-label-md text-label-md active:scale-95" id="hint-btn" onclick="toggleHint()" type="button">
+<span class="material-symbols-outlined text-[16px]">lightbulb</span>
+<span>İpucu iste</span>
+</button>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">terminal</span>
+            Flyway / Liquibase loglarını incele
+          </span>
+</div>
+<!-- Açılır Gizli İpucu Alanı -->
+<div class="hidden bg-surface-container-lowest border-l-2 border-secondary p-3 rounded-r-lg mt-1 font-body-sm text-body-sm text-on-surface-variant" id="hint-box">
+          💡 <span class="text-secondary font-semibold">İpucu:</span> CI/CD hattındaki son migrasyon commit geçmişine bakın veya <code class="text-primary font-code-snippet">schema_version</code> tablosuna doğrudan <code class="text-primary font-code-snippet">SELECT * FROM ... ORDER BY installed_rank DESC LIMIT 1</code> sorgusu atın.
+        </div>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR (Shared Component Anchor) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-2 max-w-2xl mx-auto bg-surface-container-low shadow-lg">
+<!-- Tab 1: Scenarios (ACTIVE: Kriz Sahnesi bu modüle aittir) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary/10 rounded-xl px-3 py-1 font-label-sm text-label-sm hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95" href="#scenarios">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span class="mt-0.5">Scenarios</span>
+</a>
+<!-- Tab 2: Terminal -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 font-label-sm text-label-sm hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95" href="#terminal">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="mt-0.5">Terminal</span>
+</a>
+<!-- Tab 3: Compendium -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-3 py-1 font-label-sm text-label-sm hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95" href="#compendium">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span class="mt-0.5">Compendium</span>
+</a>
+</nav>
+<!-- MICRO-INTERACTIONS SCRIPT -->
+<script>
+    // Geri Sayım Sayacı (60 sn)
+    let timeLeft = 60;
+    const countdownEl = document.getElementById('countdown');
+    const timerInterval = setInterval(() => {
+      timeLeft--;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        countdownEl.innerText = "00 sn";
+        countdownEl.parentElement.classList.remove('lantern-glow');
+        countdownEl.parentElement.classList.add('bg-error-container/30', 'text-error');
+      } else {
+        countdownEl.innerText = `${timeLeft < 10 ? '0' : ''}${timeLeft} sn`;
+      }
+    }, 1000);
+
+    // Seçenek Seçim Mantığı (A veya B)
+    function selectOption(choice) {
+      const optA = document.getElementById('option-a');
+      const optB = document.getElementById('option-b');
+      const checkA = document.getElementById('check-a');
+      const checkB = document.getElementById('check-b');
+
+      if (choice === 'a') {
+        optA.className = "cursor-pointer group relative bg-surface-container-high rounded-xl p-space-md transition-all duration-150 border-2 border-secondary lantern-glow active:scale-[0.99] flex flex-col gap-2";
+        checkA.className = "w-6 h-6 rounded-md bg-secondary text-surface flex items-center justify-center";
+        
+        optB.className = "cursor-pointer group relative bg-surface-container rounded-xl p-space-md transition-all duration-150 ghost-border hover:border-outline active:scale-[0.99] flex flex-col gap-2";
+        checkB.className = "w-6 h-6 rounded-md bg-surface-container-high border border-outline-variant/50 flex items-center justify-center text-transparent";
+      } else {
+        optB.className = "cursor-pointer group relative bg-surface-container-high rounded-xl p-space-md transition-all duration-150 border-2 border-primary lantern-glow active:scale-[0.99] flex flex-col gap-2";
+        checkB.className = "w-6 h-6 rounded-md bg-primary text-surface flex items-center justify-center";
+
+        optA.className = "cursor-pointer group relative bg-surface-container rounded-xl p-space-md transition-all duration-150 ghost-border hover:border-outline active:scale-[0.99] flex flex-col gap-2";
+        checkA.className = "w-6 h-6 rounded-md bg-surface-container-high border border-outline-variant/50 flex items-center justify-center text-transparent";
+      }
+    }
+
+    // İpucu Gizleme / Gösterme
+    function toggleHint() {
+      const hintBox = document.getElementById('hint-box');
+      hintBox.classList.toggle('hidden');
+    }
+
+    // AI Tutor Gönderme
+    function submitAnswer() {
+      const input = document.getElementById('tutor-input');
+      if (input.value.trim() !== '') {
+        const val = input.value;
+        input.value = '';
+        input.placeholder = "Cevabınız analiz edildi: '" + val.substring(0, 24) + "...' Doğru yaklaşım!";
+      }
+    }
+  </script>
+</body></html>

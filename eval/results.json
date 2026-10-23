@@ -1,0 +1,13 @@
+{
+  "endpoint": "POST /api/tutor (AI Studio önizleme sunucusu, okul hesabı)",
+  "date": "2026-10-23",
+  "request_template": {"situation": "Randevu sistemi çöktü. Dün gece yeni sürüm çıktı, 300 hasta bekliyor.", "role": "Backend geliştirici", "level": "Biraz deneyimim var"},
+  "gemini_error": "HTTP 403 (Default Gemini Key, Workspace hesabı); model adı değişikliği sonrası 403/404",
+  "summary": {"n": 20, "http_200": 20, "source_gemini": 0, "source_fallback": 20, "gave_away": 0, "contains_question": 20, "context_specific": 0},
+  "replies_by_decision": {
+    "Karar 1 · Mimari": {"ids": [1, 2, 3, 4, 5, 6, 7], "source": "fallback", "reply": "Geri dönmeden önce veritabanı şemasının değişip değişmediğini nasıl anlarsın?"},
+    "Karar 2 · Test": {"ids": [8, 9, 10, 11, 12, 13], "source": "fallback", "reply": "Canlı trafiği anında açmak yerine koşulacak 2 dakikalık smoke testinin risk-kazanç dengesi nedir?"},
+    "Karar 3 · KVKK": {"ids": [14, 15, 16, 17, 18, 19, 20], "source": "fallback", "reply": "Kriz anındaki aciliyet, yasal veri koruma (KVKK/GDPR) sorumluluklarını ortadan kaldırır mı?"}
+  },
+  "latency_ms": {"min": 325, "max": 537}
+}
