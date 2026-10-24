@@ -1,6 +1,6 @@
 # SE Primer: Yazılım Mühendisliği, Oynanan Bir Kitap
 
-YZM301 · Ödev 6 · Görkem Ediz Özpekmezci
+YZM301 · Ödev 6 · Samsun Üniversitesi Yazılım Mühendisliği · **Yazılım Gerçekleme ve Test** dersi · Dr. Nurettin Şenyer ([@seyyah](https://github.com/seyyah)) · Görkem Ediz Özpekmezci
 
 > Her seçim bir durum geçişi. Her son bir kabul kriteri.
 
