@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { csvIndir, veriModu } from '../model/uyum';
 import {
   UserGoal,
   getEndingDetails,
@@ -283,6 +284,19 @@ Karar 3 (KVKK): ${k3Choice === 'A' ? 'Maskelendi' : 'Ham Paylaşıldı'}`;
             <span className="material-symbols-outlined text-[#050d25]">refresh</span>
             <span>Yeniden oyna</span>
           </button>
+
+          {/* v2 · Veri toplama modu (?veri=1): toplanan kararları CSV olarak indir (sunucuya gönderilmez) */}
+          {veriModu() && (
+            <button
+              data-cy="veri-indir"
+              onClick={() => csvIndir()}
+              className="w-full h-11 rounded-xl border border-[#58d6f1]/40 text-[#58d6f1] font-mono text-sm flex items-center justify-center gap-2 cursor-pointer"
+              type="button"
+            >
+              <span className="material-symbols-outlined text-[18px]">download</span>
+              Veriyi indir (oturumlar-gercek.csv)
+            </button>
+          )}
 
           {/* Secondary Buttons: Share and Next Chapter info */}
           <div className="grid grid-cols-2 gap-3">

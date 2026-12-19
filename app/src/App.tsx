@@ -17,8 +17,16 @@ import { ScreenDecision } from './components/ScreenDecision';
 import { ScreenEnding } from './components/ScreenEnding';
 import { TerminalModal } from './components/TerminalModal';
 import { CompendiumModal } from './components/CompendiumModal';
+import { PariteSayfasi } from './components/PariteSayfasi';
+import { yeniOturum } from './model/uyum';
 
 export default function App() {
+  // v2: diferansiyel test sayfası (?parite) — Python oracle ile aynı girdiler
+  if (new URLSearchParams(window.location.search).has('parite')) return <PariteSayfasi />;
+  return <Oyun />;
+}
+
+function Oyun() {
   const [currentState, setCurrentState] = useState<AppState>('GIRIS');
   const [profile, setProfile] = useState<UserProfile>({
     level: null,
@@ -73,7 +81,7 @@ export default function App() {
           <ScreenGiris
             profile={profile}
             onChangeProfile={setProfile}
-            onStart={() => setCurrentState('KRIZ')}
+            onStart={() => { yeniOturum(); setCurrentState('KRIZ'); }}
           />
         )}
 
@@ -105,6 +113,7 @@ export default function App() {
           <ScreenDecision
             decision={DECISIONS.K2}
             profile={profile}
+            oncekiZayif={k1Choice === 'B' ? 1 : 0}
             selectedOption={k2Choice}
             onSelectOption={(choice) => {
               setK2Choice(choice);
@@ -120,6 +129,7 @@ export default function App() {
           <ScreenDecision
             decision={DECISIONS.K3}
             profile={profile}
+            oncekiZayif={(k1Choice === 'B' ? 1 : 0) + (k2Choice === 'B' ? 1 : 0)}
             selectedOption={k3Choice}
             onSelectOption={(choice) => {
               setK3Choice(choice);

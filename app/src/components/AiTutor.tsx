@@ -5,9 +5,12 @@ interface AiTutorProps {
   decision: DecisionConfig;
   level: UserLevel | null;
   role: UserRole | null;
+  /** v2: model zorlanma sezdi → tutor istenmeden yönlendirici soruyla açılır */
+  uyum?: boolean;
+  onUserMessage?: () => void;
 }
 
-export const AiTutor: React.FC<AiTutorProps> = ({ decision, level, role }) => {
+export const AiTutor: React.FC<AiTutorProps> = ({ decision, level, role, uyum = false, onUserMessage }) => {
   const [inputVal, setInputVal] = useState('');
   const [reply, setReply] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -27,6 +30,7 @@ export const AiTutor: React.FC<AiTutorProps> = ({ decision, level, role }) => {
   const handleSend = async () => {
     if (!inputVal.trim() || loading) return;
     const userThought = inputVal.trim();
+    onUserMessage?.();
     setLoading(true);
 
     const currentRole = ROLES.find((r) => r.id === role)?.label || 'Yazılım Mühendisi';
@@ -89,6 +93,19 @@ export const AiTutor: React.FC<AiTutorProps> = ({ decision, level, role }) => {
           <p className="text-xs sm:text-sm text-[#dbe1ff] leading-relaxed">
             "{decision.fallbackTutorPrompt}"
           </p>
+
+          {/* v2 · Uyum: model zorlanma sezdiğinde istenmeden gelen yönlendirici soru */}
+          {uyum && !reply && (
+            <div
+              data-cy="uyum-soru"
+              className="mt-2.5 pt-2.5 border-t border-[#58d6f1]/30 text-xs sm:text-sm text-[#58d6f1] leading-relaxed"
+            >
+              <div className="flex items-center gap-1 text-[#58d6f1] text-[10px] uppercase font-bold mb-1 font-mono">
+                <span className="material-symbols-outlined text-[12px]">waving_hand</span> Primer seni bekliyor
+              </div>
+              Acele yok. Seçmeden önce şunu düşün: {decision.fallbackTutorPrompt}
+            </div>
+          )}
 
           {/* AI Reply Bubble if answered */}
           {reply && (

@@ -1,0 +1,102 @@
+{
+  "name": "primer-zorlanma",
+  "version": "2.0.0",
+  "title": "SE Primer · zorlanma (zayıf karar) olasılığı",
+  "task": "binary-classification",
+  "target": "zayif_karar",
+  "classes": [
+    0,
+    1
+  ],
+  "class_labels": {
+    "0": "kararlı",
+    "1": "zorlanıyor (zayıf karar riski)"
+  },
+  "threshold": 0.5,
+  "features": [
+    {
+      "name": "seviye",
+      "description": "0 yeni · 1 biraz deneyimli · 2 deneyimli",
+      "example": 1
+    },
+    {
+      "name": "karar_no",
+      "description": "1 mimari · 2 test · 3 KVKK",
+      "example": 3
+    },
+    {
+      "name": "tereddut_sn",
+      "description": "karar ekranında geçen saniye",
+      "example": 42.0
+    },
+    {
+      "name": "gidip_gelme",
+      "description": "A ile B arasında yer değiştirme sayısı",
+      "example": 5
+    },
+    {
+      "name": "tutor_mesaj",
+      "description": "bu ekranda tutora yazılan mesaj",
+      "example": 0
+    },
+    {
+      "name": "onceki_zayif",
+      "description": "önceki zayıf karar sayısı",
+      "example": 1
+    }
+  ],
+  "onnx": {
+    "input": "input",
+    "input_dtype": "float32",
+    "input_shape": [
+      null,
+      6
+    ],
+    "outputs": {
+      "label": "label",
+      "probabilities": "probabilities"
+    },
+    "positive_class_index": 1,
+    "opset": 17
+  },
+  "metrics": {
+    "roc_auc": 0.8425,
+    "recall": 0.7907,
+    "precision": 0.816,
+    "f1": 0.8031,
+    "accuracy": 0.7778,
+    "brier": 0.1607,
+    "baseline_accuracy": 0.5733,
+    "n_train": 675,
+    "n_test": 225
+  },
+  "acceptance_gate": {
+    "roc_auc": 0.75,
+    "recall": 0.6
+  },
+  "onnx_max_abs_diff_vs_sklearn": 1.19e-07,
+  "coefficients": {
+    "seviye": -0.1963,
+    "karar_no": 0.0151,
+    "tereddut_sn": 0.9249,
+    "gidip_gelme": 0.5369,
+    "tutor_mesaj": 0.3577,
+    "onceki_zayif": 0.3651
+  },
+  "data": {
+    "file": "data/oturumlar.csv",
+    "rows": 900,
+    "sources": {
+      "sentetik": 900
+    },
+    "sha256": "63b5a7182d2c202e556c12d82a7c4f233a996df455f3c85db3cd5b0191cca959"
+  },
+  "seed": 42,
+  "versions": {
+    "python": "3.13.15",
+    "scikit-learn": "1.10.0",
+    "skl2onnx": "1.21.0",
+    "onnxruntime": "1.32.0"
+  },
+  "model_sha256": "6575aa8508371470d00fc730ec43773b6818f6d7e01c48e65d8237c0a0e3ec58"
+}

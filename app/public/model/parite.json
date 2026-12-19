@@ -1,0 +1,81 @@
+{
+  "model_sha256": "6575aa8508371470d00fc730ec43773b6818f6d7e01c48e65d8237c0a0e3ec58",
+  "oracle": "Python onnxruntime 1.32.0",
+  "tolerance": 0.0001,
+  "features": [
+    "seviye",
+    "karar_no",
+    "tereddut_sn",
+    "gidip_gelme",
+    "tutor_mesaj",
+    "onceki_zayif"
+  ],
+  "threshold": 0.5,
+  "cases": [
+    {
+      "name": "kararli-deneyimli-K1",
+      "input": {
+        "seviye": 2,
+        "karar_no": 1,
+        "tereddut_sn": 6,
+        "gidip_gelme": 0,
+        "tutor_mesaj": 0,
+        "onceki_zayif": 0
+      },
+      "p": 0.16439334,
+      "uyum": false
+    },
+    {
+      "name": "orta-K2-biraz-kararsiz",
+      "input": {
+        "seviye": 1,
+        "karar_no": 2,
+        "tereddut_sn": 18,
+        "gidip_gelme": 2,
+        "tutor_mesaj": 1,
+        "onceki_zayif": 0
+      },
+      "p": 0.54066312,
+      "uyum": true
+    },
+    {
+      "name": "sinirda-K3",
+      "input": {
+        "seviye": 1,
+        "karar_no": 3,
+        "tereddut_sn": 25,
+        "gidip_gelme": 2,
+        "tutor_mesaj": 0,
+        "onceki_zayif": 1
+      },
+      "p": 0.68241811,
+      "uyum": true
+    },
+    {
+      "name": "zorlanan-yeni-K3",
+      "input": {
+        "seviye": 0,
+        "karar_no": 3,
+        "tereddut_sn": 45,
+        "gidip_gelme": 5,
+        "tutor_mesaj": 2,
+        "onceki_zayif": 2
+      },
+      "p": 0.98337799,
+      "uyum": true
+    },
+    {
+      "name": "uc-deger-cok-uzun",
+      "input": {
+        "seviye": 2,
+        "karar_no": 2,
+        "tereddut_sn": 300,
+        "gidip_gelme": 12,
+        "tutor_mesaj": 6,
+        "onceki_zayif": 2
+      },
+      "p": 1.0,
+      "uyum": true
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "description": "SE Primer uçtan uca testleri. Uygulama TypeScript 7 kullandığı için Cypress ayrı klasörde (Cypress'in ts-node yükleyicisi TS 7 ile çalışmıyor).",
   "scripts": {
     "app": "npm --prefix ../app start",
-    "cy:run": "cypress run --spec cypress/e2e/paths.cy.js,cypress/e2e/personalization.cy.js,cypress/e2e/tutor.cy.js",
+    "cy:run": "cypress run --spec cypress/e2e/paths.cy.js,cypress/e2e/personalization.cy.js,cypress/e2e/tutor.cy.js,cypress/e2e/v2-model.cy.js",
     "cy:demo": "cypress run --spec cypress/e2e/demo.cy.js",
     "cy:open": "cypress open",
     "test": "start-server-and-test app http://localhost:3000 cy:run",

@@ -4,6 +4,8 @@ import {
   UserProfile,
 } from '../data/gameData';
 import { AiTutor } from './AiTutor';
+import { useUyum } from '../model/useUyum';
+import { DERIN_ANLATIM, kaydet } from '../model/uyum';
 
 interface ScreenDecisionProps {
   decision: DecisionConfig;
@@ -12,6 +14,7 @@ interface ScreenDecisionProps {
   onSelectOption: (choice: 'A' | 'B') => void;
   onContinue: () => void;
   continueLabel?: string;
+  oncekiZayif?: number;
 }
 
 export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
@@ -21,7 +24,21 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
   onSelectOption,
   onContinue,
   continueLabel = 'Devam et',
+  oncekiZayif = 0,
 }) => {
+  // v2: davranıştan zorlanma olasılığı (model) → uyum
+  const u = useUyum({
+    decisionId: decision.id,
+    karar_no: Number(decision.id.slice(1)),
+    seviye: profile.level ?? 1,
+    onceki_zayif: oncekiZayif,
+    aktif: selectedOption === null,
+  });
+  const sec = (c: 'A' | 'B', neden?: 'sure_doldu') => {
+    if (selectedOption === null) kaydet(u.ozellikler(), neden ?? c);
+    onSelectOption(c);
+  };
+  const derin = DERIN_ANLATIM[decision.id];
   const isExperienced = profile.level === 2; // Deneyimliyim -> 60s countdown
   const [timeLeft, setTimeLeft] = useState(60);
   const [timerExpired, setTimerExpired] = useState(false);
@@ -39,7 +56,7 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
           clearInterval(interval);
           setTimerExpired(true);
           // Automatic action: B is applied ("kriz beklemez")
-          onSelectOption('B');
+          sec('B', 'sure_doldu');
           return 0;
         }
         return prev - 1;
@@ -101,6 +118,26 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
           )}
         </section>
 
+        {/* v2 · Primer uyumu: modelin bu ekrandaki olasılığı */}
+        <section
+          data-cy="uyum-panel"
+          className="flex items-center justify-between gap-2 bg-[#0a122a] rounded-lg px-3 py-2 border border-[#58d6f1]/20 font-mono text-[11px] text-[#dec1af]"
+        >
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[14px] text-[#58d6f1]">model_training</span>
+            Primer uyumu{u.model ? ` · model v${u.model.config.version} (${u.model.source === 'huggingface' ? 'HF' : 'yerel'})` : u.hata ? ' · model yok, v1 kuralları' : ' · model yükleniyor'}
+          </span>
+          <span className="flex items-center gap-2">
+            <span>p=<b data-cy="p" className="text-[#dbe1ff]">{u.p === null ? '–' : u.p.toFixed(6)}</b></span>
+            <span
+              data-cy="uyum"
+              className={`px-1.5 py-0.5 rounded ${u.uyum ? 'bg-[#58d6f1]/20 text-[#58d6f1] border border-[#58d6f1]/40' : 'bg-[#171e37] text-[#a68c7b]'}`}
+            >
+              {u.uyum ? 'açık' : 'kapalı'}
+            </span>
+          </span>
+        </section>
+
         {/* Expired timeout alert banner */}
         {timerExpired && (
           <div className="p-3 bg-[#93000a]/25 border border-[#ffb4ab]/30 rounded-lg text-xs text-[#ffdad6] flex items-center gap-2">
@@ -137,6 +174,21 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
           </div>
         </article>
 
+        {/* v2 · Derin anlatım: model zorlanma sezdiğinde (cevabı söylemez) */}
+        {u.uyum && selectedOption === null && (
+          <article
+            data-cy="derin-anlatim"
+            className="bg-[#0f2a33] rounded-xl p-4 border border-[#58d6f1]/40 animate-in fade-in duration-300"
+          >
+            <div className="flex items-center gap-1.5 mb-1.5 font-mono text-[10px] text-[#58d6f1] uppercase tracking-wider font-semibold">
+              <span className="material-symbols-outlined text-[14px]">auto_stories</span>
+              Derin anlatım · Primer biraz yavaşlıyor
+            </div>
+            <h3 className="font-editorial text-base font-bold text-[#dbe1ff] mb-1">{derin.baslik}</h3>
+            <p className="text-xs sm:text-sm text-[#dec1af] leading-relaxed">{derin.metin}</p>
+          </article>
+        )}
+
         {/* Decision Options A and B */}
         <section className="flex flex-col gap-3">
           <div className="flex items-center justify-between px-1">
@@ -151,7 +203,8 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
           {/* Option A */}
           <div
             data-testid="option-a"
-            onClick={() => onSelectOption('A')}
+            onClick={() => sec('A')}
+            onPointerEnter={() => u.hover('A')}
             tabIndex={0}
             role="button"
             className={`cursor-pointer group relative rounded-xl p-4 transition-all duration-150 active:scale-[0.99] flex flex-col gap-2 ${
@@ -210,7 +263,8 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
           {/* Option B */}
           <div
             data-testid="option-b"
-            onClick={() => onSelectOption('B')}
+            onClick={() => sec('B')}
+            onPointerEnter={() => u.hover('B')}
             tabIndex={0}
             role="button"
             className={`cursor-pointer group relative rounded-xl p-4 transition-all duration-150 active:scale-[0.99] flex flex-col gap-2 ${
@@ -344,7 +398,7 @@ export const ScreenDecision: React.FC<ScreenDecisionProps> = ({
         )}
 
         {/* AI Tutor Card */}
-        <AiTutor decision={decision} level={profile.level} role={profile.role} />
+        <AiTutor decision={decision} level={profile.level} role={profile.role} uyum={u.uyum && selectedOption === null} onUserMessage={u.tutorMesaj} />
       </div>
 
       {/* Continue CTA Button - Active ONLY when decision has been made */}
