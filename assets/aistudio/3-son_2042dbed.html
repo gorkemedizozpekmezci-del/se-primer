@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SE Primer - Senaryo Epilogu</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with custom config -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error-container": "#93000a",
+            "primary-container": "#f77f00",
+            "surface-container": "#171e37",
+            "on-secondary-container": "#392600",
+            "on-secondary-fixed-variant": "#5e4100",
+            "tertiary": "#58d6f1",
+            "surface-tint": "#ffb784",
+            "on-tertiary-container": "#003d47",
+            "secondary-fixed-dim": "#f9bc47",
+            "on-secondary-fixed": "#271900",
+            "outline-variant": "#574335",
+            "on-secondary": "#422c00",
+            "on-primary-fixed": "#301400",
+            "surface-container-highest": "#2c344d",
+            "tertiary-fixed": "#a7edff",
+            "on-surface": "#dbe1ff",
+            "on-tertiary": "#00363f",
+            "on-tertiary-fixed": "#001f25",
+            "secondary-container": "#bc870c",
+            "on-tertiary-fixed-variant": "#004e5b",
+            "primary-fixed": "#ffdcc6",
+            "outline": "#a68c7b",
+            "surface-container-lowest": "#050d25",
+            "inverse-surface": "#dbe1ff",
+            "on-background": "#dbe1ff",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#58d6f1",
+            "surface-bright": "#313852",
+            "on-surface-variant": "#dec1af",
+            "tertiary-container": "#19afc8",
+            "inverse-primary": "#954a00",
+            "surface": "#0a122a",
+            "on-error-container": "#ffdad6",
+            "surface-variant": "#2c344d",
+            "primary": "#ffb784",
+            "on-error": "#690005",
+            "on-primary-container": "#592a00",
+            "secondary-fixed": "#ffdea9",
+            "secondary": "#f9bc47",
+            "surface-container-low": "#131a33",
+            "inverse-on-surface": "#282f49",
+            "surface-container-high": "#212942",
+            "primary-fixed-dim": "#ffb784",
+            "background": "#0a122a",
+            "on-primary-fixed-variant": "#713700",
+            "surface-dim": "#0a122a",
+            "on-primary": "#502500"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.25rem",
+            "margin-lg": "2rem",
+            "gutter": "1rem",
+            "gutter-sm": "0.75rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "1.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Merriweather"],
+            "headline-md": ["Merriweather"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Merriweather"],
+            "headline-sm": ["Merriweather"],
+            "headline-lg": ["Merriweather"],
+            "code-snippet": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg": ["34px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "code-snippet": ["13px", { "lineHeight": "20px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Ambient Glow Tokens */
+    .lantern-glow {
+      box-shadow: 0 4px 30px -4px rgba(247, 127, 0, 0.28);
+    }
+    .luminescent-border {
+      border: 1px solid rgba(252, 191, 73, 0.16);
+    }
+    .triumph-glow {
+      box-shadow: 0 0 35px -5px rgba(88, 214, 241, 0.18), 0 0 20px -2px rgba(249, 188, 71, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md select-none selection:bg-primary-container selection:text-surface">
+<!-- Top App Bar (Shared Component Anchor) -->
+<header class="bg-surface sticky top-0 z-50 shadow-sm border-b border-outline-variant/30">
+<div class="flex justify-between items-center w-full px-margin max-w-2xl mx-auto h-14">
+<div class="flex items-center gap-2">
+<button class="text-primary hover:text-secondary hover:bg-surface-container-high transition-colors duration-150 p-2 rounded-lg active:scale-95 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="menu_book">menu_book</span>
+</button>
+<span class="text-headline-sm font-headline-sm text-primary tracking-wide">SE Primer</span>
+</div>
+<div class="flex items-center gap-1">
+<button class="text-primary hover:text-secondary hover:bg-surface-container-high transition-colors duration-150 p-2 rounded-lg active:scale-95 flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Epilog View) -->
+<main class="flex-1 w-full max-w-2xl mx-auto px-margin pt-6 pb-28">
+<!-- Victory Badge & Header Section -->
+<section class="text-center mb-space-lg flex flex-col items-center">
+<!-- Achievement Badge (İyi son) -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high luminescent-border triumph-glow mb-4">
+<div class="w-5 h-5 rounded-full bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="verified" data-weight="fill" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase">İyi Son • Senaryo Çözümü</span>
+</div>
+<!-- Main Headline -->
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary tracking-tight max-w-lg mb-2">
+        08:25 sistem ayakta, veri güvende
+      </h1>
+<!-- Subtitle -->
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto leading-relaxed">
+        Kriz kontrol altına alındı, hasta randevu akışı kesintisiz devam ediyor.
+      </p>
+<!-- Atmospheric Status Indicator -->
+<div class="mt-4 flex items-center gap-3 px-3 py-1 bg-surface-container-low rounded-lg border border-outline-variant/30">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-tertiary">SLO: %99.98</span>
+</div>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-secondary">0 Kayıp Kayıt</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rollback Süresi: 3dk 12sn</span>
+</div>
+</section>
+<!-- Decisions Summary: Vertical Timeline -->
+<section class="mb-space-lg bg-surface-container rounded-xl p-space-md md:p-space-lg luminescent-border">
+<div class="flex items-center justify-between pb-3 mb-4 border-b border-outline-variant/20">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="alt_route">alt_route</span>
+          Karar İncelemesi
+        </span>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary/10 px-2.5 py-0.5 rounded">3/3 Başarılı Hamle</span>
+</div>
+<!-- Vertical Timeline Component -->
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant/40">
+<!-- Timeline Node 1: Mimari -->
+<div class="relative group">
+<!-- Bullet Point -->
+<div class="absolute -left-[1.85rem] top-0.5 w-6 h-6 rounded-full bg-surface-container-high border border-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xs" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg border border-outline-variant/25 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">1. MİMARİ KARARI</span>
+<span class="font-code-snippet text-code-snippet text-tertiary font-mono bg-tertiary/10 px-1.5 rounded">SUCCESS</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+              Güvenli geri dönüş (<span class="font-code-snippet text-secondary">Rollback</span>) ve şema doğrulaması başarıyla tamamlandı.
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="terminal">terminal</span>
+              pg_schema_validator: 0 breaking anomaly detected.
+            </p>
+</div>
+</div>
+<!-- Timeline Node 2: Test -->
+<div class="relative group">
+<!-- Bullet Point -->
+<div class="absolute -left-[1.85rem] top-0.5 w-6 h-6 rounded-full bg-surface-container-high border border-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xs" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg border border-outline-variant/25 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">2. TEST &amp; DEVRİYE</span>
+<span class="font-code-snippet text-code-snippet text-tertiary font-mono bg-tertiary/10 px-1.5 rounded">PASSED</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+              Health-check ve kritik rezervasyon smoke testleri canlı ortamda onaylandı.
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="task_alt">task_alt</span>
+              GET /api/v2/appointments: 200 OK (latency: 42ms)
+            </p>
+</div>
+</div>
+<!-- Timeline Node 3: KVKK & Uyum -->
+<div class="relative group">
+<!-- Bullet Point -->
+<div class="absolute -left-[1.85rem] top-0.5 w-6 h-6 rounded-full bg-surface-container-high border border-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xs" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="bg-surface-container-low p-3.5 rounded-lg border border-outline-variant/25 transition-all duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">3. KVKK &amp; GÜVENLİK</span>
+<span class="font-code-snippet text-code-snippet text-tertiary font-mono bg-tertiary/10 px-1.5 rounded">VERIFIED</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+              Veri sızıntısı veya log ihlali yaşanmadığı doğrulandı, resmi denetim kaydı oluşturuldu.
+            </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-sm text-tertiary" data-icon="shield">shield</span>
+              Audit-trail: SHA-256 hash imzalı, PII maskeleme %100 etkin.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Post-Mortem Lesson Card (Bu oyundan çıkan ders) -->
+<section class="mb-space-lg bg-surface-container rounded-xl p-space-md md:p-space-lg luminescent-border lantern-glow relative overflow-hidden">
+<!-- Glow ambient backdrop -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start gap-3">
+<div class="p-2.5 rounded-lg bg-primary-container/15 text-primary shrink-0 border border-primary/20">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="lightbulb" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary mb-1">
+            Bu oyundan çıkan ders
+          </h2>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed italic font-serif">
+            "Migrasyon içeren sürümlerde iki aşamalı dağıtım (blue-green) ve geriye dönük uyumlu şema değişiklikleri kriz anında en hızlı can simidinizdir."
+          </p>
+<div class="mt-3 pt-3 border-t border-outline-variant/20 flex flex-wrap gap-2 text-label-sm font-label-sm text-on-surface-variant">
+<span class="bg-surface-container-high px-2 py-0.5 rounded border border-outline-variant/30 font-mono">#BlueGreen</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded border border-outline-variant/30 font-mono">#SchemaDrift</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded border border-outline-variant/30 font-mono">#ZeroDowntime</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Section -->
+<section class="space-y-space-sm pt-2">
+<!-- Primary Action: Replay Scenario -->
+<button class="w-full h-12 bg-gradient-to-r from-primary-container to-[#D66A00] hover:brightness-110 active:scale-[0.98] text-surface font-headline-sm text-body-lg font-bold rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-surface" data-icon="refresh">refresh</span>
+<span>Yeniden oyna</span>
+</button>
+<!-- Secondary Branching Choices Grid -->
+<div class="grid grid-cols-2 gap-space-sm">
+<button class="h-12 bg-surface-container hover:bg-surface-container-high active:scale-[0.98] text-on-surface font-label-md text-label-md rounded-lg luminescent-border flex items-center justify-center gap-2 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-tertiary text-base" data-icon="share">share</span>
+<span>Özeti Paylaş</span>
+</button>
+<button class="h-12 bg-surface-container hover:bg-surface-container-high active:scale-[0.98] text-on-surface font-label-md text-label-md rounded-lg luminescent-border border-l-[3px] border-l-secondary flex items-center justify-center gap-2 transition-all duration-150" type="button">
+<span>Sonraki Bölüm</span>
+<span class="material-symbols-outlined text-secondary text-base" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Shared Component Anchor) -->
+<!-- Contextual filter: The page is an Epilogue for a Scenario, so "Scenarios" is the active tab -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-gutter py-2 max-w-2xl mx-auto border-t border-outline-variant/20 bg-surface-container-low dark:bg-surface-container-low shadow-lg">
+<!-- Tab 1: Scenarios (Active Context) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary bg-primary/10 rounded-xl px-3 py-1 font-label-sm text-label-sm active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_stories</span>
+<span>Scenarios</span>
+</a>
+<!-- Tab 2: Terminal -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 font-label-sm text-label-sm hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span>Terminal</span>
+</a>
+<!-- Tab 3: Compendium -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1 font-label-sm text-label-sm hover:text-primary hover:bg-surface-container transition-colors duration-150 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Compendium</span>
+</a>
+</nav>
+<!-- Subtle Atmospheric Click micro-interaction -->
+<script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Haptic feedback simulation if supported
+        if ('vibrate' in navigator) {
+          navigator.vibrate(12);
+        }
+      });
+    });
+  </script>
+</body></html>
