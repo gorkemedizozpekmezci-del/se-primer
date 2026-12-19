@@ -141,6 +141,74 @@ Feature: SE Primer oynanışı
 
 Tutor'a 20 öğrenci cevabı verilir (`eval/`); her yanıt elle etiketlenir: **cevabı ele verdi mi?** (evet/hayır) ve hata türü (doğrudan söyleme, seçenek harfi ima etme, yanlış teknik bilgi, soru sormama, uzunluk ihlali). Rapor: ele verme oranı ve örnek sayısı.
 
+## 8. v2 · Uyumlanan model (Ödev 7)
+
+> Bu bölüm **model eğitilmeden önce** yazıldı ve ayrı bir commit'le kaydedildi. Eşik sonradan değiştirilmez; eşiği geçemeyen model yayınlanmaz.
+
+### Model gereksinimi
+
+v1'de uyum yalnızca girişteki 3 cevaba bağlı sabit kurallardı. v2'de Primer, oyuncunun **karar ekranındaki davranışından** zorlandığını sezer ve anlatımı ona göre derinleştirir.
+
+- **Soru:** "Bu oyuncu bu karar ekranında zayıf seçeneğe (sonucu `success` olmayan seçenek ya da süre dolması) gitmek üzere mi?"
+- **Model:** küçük, tabular, `sklearn` (StandardScaler + LogisticRegression), `model.onnx` olarak dışa aktarılır, tarayıcıda `onnxruntime-web` ile çalışır. LLM yok.
+- **Girdiler** (sıra `model/config.json` → `features`):
+
+| Özellik | Birim | Neden |
+|---|---|---|
+| `seviye` | 0 yeni · 1 biraz · 2 deneyimli | Girişteki öz değerlendirme |
+| `karar_no` | 1–3 | K3 (KVKK) diğerlerinden zor |
+| `tereddut_sn` | saniye | Ekranın açılmasından bu yana geçen süre |
+| `gidip_gelme` | adet | İmlecin/parmağın A ve B arasında kaç kez yer değiştirdiği (kararsızlık) |
+| `tutor_mesaj` | adet | Bu ekranda tutora yazılan mesaj |
+| `onceki_zayif` | adet | Önceki ekranlardaki zayıf karar sayısı |
+
+- **Çıktı:** `p` = P(zayıf karar). Uygulama `p ≥ 0.5` (config.json → `threshold`) olduğunda **uyum** devreye girer:
+  1. Tutor kartı oyuncu istemeden açılır ve karara özgü yönlendirici bir soru sorar (cevabı söylemez; §3 tutor kuralları geçerli).
+  2. Senaryonun altında **"Derin anlatım"** kartı belirir: kararın arkasındaki kavram (geri alma / test piramidi / veri minimizasyonu) bir paragrafla açıklanır.
+  3. Uyumun neden açıldığı ekranda yazar (`data-cy="p"` olasılığı, `data-cy="uyum"` durumu).
+- Model **süre sayacını değiştirmez**: v1'in deneyimli oyuncu kuralı ve E2E testleri olduğu gibi geçmelidir (regresyon şartı).
+- Model indirilemezse oyun v1 kurallarıyla devam eder; hata oyunu durdurmaz.
+
+### Eval metriği ve kabul eşiği (altın standart)
+
+- Veri: `data/oturumlar.csv`, her satır bir karar. Bölme: tabakalı %75 eğitim / %25 test, `random_state=42`.
+- **Kabul eşiği (ikisi birden):**
+  - Test kümesinde **ROC-AUC ≥ 0.75**
+  - Çalışma eşiği 0.5'te zayıf kararların **duyarlılığı (recall) ≥ 0.60**: zorlanan oyuncuların en az %60'ı uyum görmeli.
+- `train.py` bu eşiklerden birinin altında kalırsa **sıfır olmayan çıkış koduyla durur** ve `model/` klasörüne hiçbir şey yazmaz.
+- ONNX çıktısı `sklearn`'den en fazla **1e-4** sapabilir; aksi hâlde artefakt üretilmez.
+- Parite: uygulamadaki olasılık ile Python referansı (`tests/parite.py`) arasındaki fark **< 1e-4**.
+
+### Yeni kabul örnekleri
+
+```gherkin
+Feature: SE Primer v2 · uyumlanan model
+
+  Scenario: K6 · Zorlanan oyuncuya Primer kendiliğinden uyumlanır
+    Given seviye "Biraz deneyimim var" ve Karar 3 ekranındayım
+    And 45 saniyedir karar vermedim ve A ile B arasında 5 kez gidip geldim
+    When model olasılığı p ≥ 0.5 olur
+    Then tutor kartı ben istemeden yönlendirici bir soruyla açılır
+    And "Derin anlatım" kartı görünür
+    And data-cy="uyum" "açık" yazar
+
+  Scenario: K7 · Kararlı oyuncuda Primer araya girmez
+    Given seviye "Deneyimliyim" ve Karar 1 ekranındayım
+    And 6 saniye içinde hiç gidip gelmeden seçim yapıyorum
+    Then p < 0.5 olur, uyum açılmaz
+    And 60 saniyelik sayaç v1'deki gibi çalışır
+
+  Scenario: K8 · Python ile uygulama aynı cevabı verir (diferansiyel test)
+    Given tests/parite.json içindeki 5 referans girdi ve Python (onnxruntime) olasılıkları
+    When uygulama aynı model.onnx'i tarayıcıda (onnxruntime-web) çalıştırır
+    Then her girdi için |p_uygulama − p_python| < 1e-4
+
+  Scenario: K9 · Eşik altı model yayınlanmaz
+    Given eğitim sonucunda ROC-AUC 0.75'in altında
+    When python train.py çalışır
+    Then betik sıfır olmayan kodla çıkar ve model/ klasörü oluşmaz
+```
+
 ## 7. Kaynaklar
 
 Stephenson (1995) *The Diamond Age*; GitHub Spec Kit; Google Stitch ve AI Studio; Cypress belgeleri; OpenAI study mode (Sokratik tutor örneği); 6698 sayılı KVKK; Sommerville (2016) *Software Engineering* Bölüm 5 (durum makineleri).
