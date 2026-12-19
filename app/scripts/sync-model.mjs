@@ -1,7 +1,7 @@
 // Model artefaktını uygulamaya kopyalar ve sürüm sözleşmesini (src/model/release.ts) üretir.
 //   ../model/model.onnx + config.json → public/model/  (yerel yedek kopya)
 //   ../tests/parite.json              → public/model/  (diferansiyel test girdileri)
-//   ../model/hf.json (varsa)          → Hugging Face repo + commit (commit'e sabit indirme adresi)
+//   ../release.json (varsa)           → Hugging Face repo + commit (commit'e sabit indirme adresi)
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -17,7 +17,7 @@ for (const [from, to] of [['model/model.onnx', 'model.onnx'], ['model/config.jso
 const config = JSON.parse(fs.readFileSync(path.join(root, 'model', 'config.json'), 'utf8'));
 const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'model', 'model.onnx'))).digest('hex');
 if (sha !== config.model_sha256) throw new Error('model.onnx ile config.json sha256 uyuşmuyor');
-const hfPath = path.join(root, 'model', 'hf.json');
+const hfPath = path.join(root, 'release.json'); // model/ dışında: train.py model/'i yeniden yazar
 const hf = fs.existsSync(hfPath) ? JSON.parse(fs.readFileSync(hfPath, 'utf8')) : null;
 const hfBase = hf ? `https://huggingface.co/${hf.repo}/resolve/${hf.commit}/` : '';
 fs.writeFileSync(path.join(app, 'src', 'model', 'release.ts'), `// OTOMATİK ÜRETİLDİ: scripts/sync-model.mjs. Elle değiştirmeyin.

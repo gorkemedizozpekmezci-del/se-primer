@@ -19,14 +19,14 @@
 | `model.onnx` sha256 | `6575aa8508371470d00fc730ec43773b6818f6d7e01c48e65d8237c0a0e3ec58` |
 | Test metrikleri | ROC-AUC 0.8425 · recall@0.5 0.7907 · precision 0.816 (eşik: AUC ≥ 0.75, recall ≥ 0.60) |
 
-Uygulama sürüm sözleşmesini `app/src/model/release.ts` dosyasından okur. Bu dosyayı `app/scripts/sync-model.mjs` üretir; kaynağı `model/hf.json` ve `model/config.json`. İndirilen dosyanın sha256'sı sözleşmeyle **eşleşmezse model kullanılmaz**: HF'deki `main` dalı değişse bile uygulama ona kaymaz.
+Uygulama sürüm sözleşmesini `app/src/model/release.ts` dosyasından okur. Bu dosyayı `app/scripts/sync-model.mjs` üretir; kaynağı `release.json` (HF repo + commit) ve `model/config.json`. İndirilen dosyanın sha256'sı sözleşmeyle **eşleşmezse model kullanılmaz**: HF'deki `main` dalı değişse bile uygulama ona kaymaz.
 
 ## Geri alma (Rollback)
 
 Sorunun büyüklüğüne göre üç kademe var:
 
 1. **Anında (dağıtım gerekmez):** `?v1` parametresiyle model hiç yüklenmez, oyun v1 kurallarıyla oynar. Bir sorun bildirildiğinde destek önce bu bağlantıyı verir.
-2. **Önceki model sürümüne dönüş:** `model/hf.json` içindeki `commit` önceki commit'e çekilir, `npm run build:pages` ile yeniden yayınlanır. `model/config.json` ve `model.onnx` da aynı commit'ten geri alınır (`git checkout <eski-etiket> -- model/`). sha256 sözleşmesi uyuşmazlığı derleme anında yakalar.
+2. **Önceki model sürümüne dönüş:** `release.json` içindeki `commit` önceki commit'e çekilir, `npm run build:pages` ile yeniden yayınlanır. `model/config.json` ve `model.onnx` da aynı commit'ten geri alınır (`git checkout <eski-etiket> -- model/`). sha256 sözleşmesi uyuşmazlığı derleme anında yakalar.
 3. **Model indirilemezse ya da sha256 tutmazsa:** uygulama, aynı sürümün kendisiyle gelen kopyasını (`public/model/`) kullanır. O da yoksa v1 kurallarına düşer. Oyun hiçbir durumda durmaz.
 
 v2.0 ilk model sürümü olduğu için "bir önceki sürüm" v1 kurallarıdır (kademe 1).
