@@ -11,7 +11,8 @@
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "prebuild": "node scripts/sync-model.mjs",
-    "build:pages": "node scripts/sync-model.mjs && vite build --base=/se-primer/"
+    "build:pages": "node scripts/sync-model.mjs && vite build --base=/se-primer/",
+    "deploy:pages": "node scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

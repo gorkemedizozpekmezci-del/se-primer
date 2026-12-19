@@ -54,6 +54,8 @@ let loading: Promise<LoadedModel> | null = null;
 export function loadModel(): Promise<LoadedModel> {
   if (loading) return loading;
   loading = (async () => {
+    // Kill switch / geri alma: ?v1 → model hiç yüklenmez, oyun v1 kurallarıyla oynar (RELEASE.md · Rollback)
+    if (new URLSearchParams(location.search).has('v1')) throw new Error('v1 modu: model kapalı');
     let pair: { config: Config; bytes: ArrayBuffer };
     let source: LoadedModel['source'] = 'huggingface';
     try {
